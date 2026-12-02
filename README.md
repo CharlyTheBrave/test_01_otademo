@@ -18,13 +18,13 @@ In any case you need to set up a **public** GitHub repository where you can crea
 
 The public repository needs a commit for the release tag. A short README is enough to satisfy this need. You can still keep the application source code locally or in a separate private GitHub repository if you prefer not to publish the source code itself as well in the same repository. The public GitHub repository is a simple and cheap way to have your ESP32s freely access the latest .bin file from anywhere on the world - internet access through its Wifi as a precondition.
 
-For the complete build, signing and publishing steps, see the [OTA instructions (English)](docs/ota-instructions.md) or the [OTA guide (German)](docs/ota-anleitung.md). Both explain which modules and partitions to carry over to another project.
+For the complete build, signing and publishing steps, see the [OTA instructions](docs/ota-instructions.md). The guide also explains how to use the library in another project and which partitions it needs.
 
 ## The current solution after tweaking the initial ChatGPT proposal
 
 - **The demo application.** The ESP32 prints its current version once a second on the serial console and checks GitHub for updates every 30 seconds. If it finds a newer version, it downloads the image into the inactive OTA partition, verifies its signature and reboots into the new version. You can then build, sign and publish another release to see the process repeat.
 
-- **Reusable modules.** The code is split into [Wi-Fi connection](src/wifi_connection.h) and [OTA update](src/ota_update.h) modules, each with a corresponding `.cpp` file. This makes it easier to reuse the OTA code in an application that already knows how to establish a Wi-Fi connection.
+- **OTA library.** PlatformIO installs the [ESP32 OTA update library](https://github.com/CharlyTheBrave/lib_01_esp32_ota_update) at the tag specified under `lib_deps` in [platformio.ini](platformio.ini). The demo includes it with `#include <ota_update.h>` and uses its own [Wi-Fi connection module](src/wifi_connection.h). To reuse the library with your own Wi-Fi setup, copy the `lib_deps` entry into your project's `platformio.ini`.
 
 - **The three OTA steps.** The demo runs them in order without user intervention. Other applications can run the quick check regularly, notify the user, show the release details on request, and install only after the user confirms. That's why the demo already splits the whole procedure into three steps.
 

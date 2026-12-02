@@ -101,7 +101,7 @@ If version 1 keeps running, open the release URL while signed out of GitHub and 
 ## Reuse the modules in another Arduino project
 
 - `src/wifi_connection.h` and `src/wifi_connection.cpp` read the Wi-Fi settings from `credentials` and connect the ESP32. Call `WifiConnection::begin()` in setup and `WifiConnection::reportStatus()` in the loop. This provisioning setup requires an NVS partition named `credentials` and a namespace named `wifi` in the target project.
-- `src/ota_update.h` and `src/ota_update.cpp` provide the three synchronous OTA calls below. The target project needs two OTA app slots and an `otadata` partition. Call `OtaUpdate::begin()` once before using OTA, then wait for Wi-Fi and the system clock. The demo reserves a larger Arduino loop stack with `SET_LOOP_TASK_STACK_SIZE(10240)`.
+- Copy the entry under `lib_deps` from `platformio.ini` and include `<ota_update.h>`. The target project needs two OTA app slots and an `otadata` partition. Call `OtaUpdate::begin()` once before using OTA, then wait for Wi-Fi and the system clock. The demo reserves a larger Arduino loop stack with `SET_LOOP_TASK_STACK_SIZE(10240)`. [ESP32 OTA update library](https://github.com/CharlyTheBrave/lib_01_esp32_ota_update)
 - `main.cpp` shows how to wire everything together with Arduino setup, a 30-second check interval, clock synchronization, and serial output. To use the same release build process, also copy `scripts/ota_release.py`, `version.txt`, and the corresponding settings from `platformio.ini`.
 
 To use the module in a real-world application, follow these steps.

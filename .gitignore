@@ -9,13 +9,10 @@
 
 # Die Ordner selbst freigeben, damit Git die einzelnen Dateien sehen kann.
 !/docs/
-!/docs/ota-anleitung.md
 !/docs/ota-instructions.md
 !/scripts/
 !/scripts/ota_release.py
 !/src/
 !/src/main.cpp
-!/src/ota_update.cpp
-!/src/ota_update.h
 !/src/wifi_connection.cpp
 !/src/wifi_connection.h

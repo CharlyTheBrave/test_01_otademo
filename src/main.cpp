@@ -5,7 +5,7 @@
 #include "esp_timer.h"
 
 #include "ota_config.h"
-#include "ota_update.h"
+#include <ota_update.h>
 #include "wifi_connection.h"
 
 // Give synchronous OTA downloads and signature verification extra stack space in loop().
